@@ -1,5 +1,5 @@
-
 ### `generate.sh`
+
 ```bash
 # -- Output Dir --
 # The utility will generate all resource directories (*.lproj).
@@ -13,5 +13,5 @@
 # You need to set the output dir as "../MyProject/Resources/"
 OutputDirectory="../MyProject/Resources/"
 
-./dragapultw generate -i keys.csv -s csv -o $OutputDirectory -t apple
+dragapultw generate -i keys.csv -s csv -o $OutputDirectory -t apple
 ```
