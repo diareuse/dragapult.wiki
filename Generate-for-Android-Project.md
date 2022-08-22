@@ -1,49 +1,43 @@
-You only need to add `dragapult` to your gradle files and set it up once. It will automatically generate all resource files in your `build` directory.
+You need a following script in your project repository:
 
-### `my-project/build.gradle`
+## `update-locale.sh`
+
+```sh
+#!/bin/zsh
+
+AndroidModule="app"
+GoogleSheetID="<sheet-id>"
+GoogleSheet="<sheet-key>"
+GoogleSpreadsheet="https://docs.google.com/spreadsheets/d/$GoogleSheetID/gviz/tq?tqx=out:csv&sheet=$GoogleSheet"
+OutputDirectoryDebug="../$AndroidModule/build/generated/res/resValues/debug"
+OutputDirectoryRelease="../$AndroidModule/build/generated/res/resValues/release"
+
+## Download a CSV
+wget -q -O keys.csv -c $GoogleSpreadsheet
+
+## Update generate translation files
+./dragapultw generate -i keys.csv -s csv -o $OutputDirectoryDebug -t android
+./dragapultw generate -i keys.csv -s csv -o $OutputDirectoryRelease -t android
+```
+
+And after that you need to modify your **root** build.gradle with the following statements:
 
 ```groovy
-buildscript {
-    repositories {
-        mavenCentral() // mavenLocal() if built locally
-    }
-    dependencies {
-        classpath "io.github.diareuse:dragapult-gradle:1.+"
-    }
-}
-```
-
-### `my-project/app/build.gradle`
-
-```groovy
-plugins {
-    …
-    id "dragapult.i18n"
+task generateLocalization(type: Exec) {
+    workingDir "${projectDir}/localization"
+    commandLine 'sh', 'update-locale.sh'
 }
 
-android {
-    …
-}
-
-dragapult {
-    archive {
-        url = "" // optional
-        downloadDir = project.file("path/to/dir") // optional
-    }
-    app {
-        file = project.file("path/to/file")
-        type = "csv"
-        output = project.file("path/to/dir") // optional
+subprojects {
+    afterEvaluate {
+        if (!plugins.hasPlugin("com.android.application")) {
+            return
+        }
+        tasks.whenTaskAdded { task ->
+            if (task.name.startsWith("assemble")) {
+                task.dependsOn(generateLocalization)
+            }
+        }
     }
 }
 ```
-
----
-
-If you have the need to generate resources before the build you can invoke task `dragapultGenerate` like so:
-
-```bash
-./gradlew :app:dragapultGenerate
-```
-
-> Note: It will automatically run before each build. This step is only necessary if you need to see the generated resources before that.
