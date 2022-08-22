@@ -17,3 +17,8 @@ GoogleSpreadsheet="https://docs.google.com/spreadsheets/d/$GoogleSheetID/gviz/tq
 
 curl -s -f $GoogleSpreadsheet > keys.csv
 ```
+
+> Template:
+> You can use following [template][template-url] to create your own online sheet. Remember to create a link for public viewing.
+
+[template-url]: https://docs.google.com/spreadsheets/d/1Nftr8fMWnXjfoWCJNLVDdsev-ZMBcxPtDDLfOti6H98/edit?usp=sharing
