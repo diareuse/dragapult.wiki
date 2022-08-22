@@ -41,3 +41,7 @@ subprojects {
     }
 }
 ```
+
+---
+
+Thereafter you can open Gradle tab in IntelliJ/Android Studio and find `generateLocalization` task. Right click it and select `After Sync`. It will automatically generate the resources for your app.
