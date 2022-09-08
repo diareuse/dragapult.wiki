@@ -16,8 +16,8 @@ OutputDirectoryRelease="../$AndroidModule/build/generated/res/resValues/release"
 wget -q -O keys.csv -c $GoogleSpreadsheet
 
 ## Update generate translation files
-./dragapultw generate -i keys.csv -s csv -o $OutputDirectoryDebug -t android
-./dragapultw generate -i keys.csv -s csv -o $OutputDirectoryRelease -t android
+zsh dragapultw generate -i keys.csv -s csv -o $OutputDirectoryDebug -t android
+zsh dragapultw generate -i keys.csv -s csv -o $OutputDirectoryRelease -t android
 ```
 
 And after that you need to modify your **root** build.gradle with the following statements:
@@ -25,7 +25,7 @@ And after that you need to modify your **root** build.gradle with the following 
 ```groovy
 task generateLocalization(type: Exec) {
     workingDir "${projectDir}/localization"
-    commandLine 'sh', 'update-locale.sh'
+    commandLine 'zsh', 'update-locale.sh'
 }
 
 subprojects {
@@ -41,6 +41,9 @@ subprojects {
     }
 }
 ```
+
+> macOS has ZSH as its default shell, for unix based systems you will be required to install the Z shell
+> If you encounter such issue on CI's ubuntu, simply run `sudo apt install -y zsh` before running your build
 
 ---
 
